@@ -4,6 +4,14 @@ const SPEED = 2;
 //First square
 const firstSquare = document.querySelector("#square");
 
+function getColor(){
+    let red = Math.floor(Math.random()*256);
+    let green = Math.floor(Math.random()*256);
+    let blue = Math.floor(Math.random()*256);
+
+    return "rgb(" + red + "," + green + "," + blue + ")";
+}
+
 firstSquare.style.left = "225px"; //boxwidth/2-squarewidth/2 to get center
 firstSquare.style.top = "175px" ;
 
@@ -32,9 +40,12 @@ Array.from(box.children).forEach((element) =>{
     setInterval(()=>{
         if(x <= 0 || x >= 450){
             dx *= -1;
+            element.style.borderColor = getColor();
+
         }
         if(y <= 0 || y >= 350){
             dy *= -1;
+            element.style.borderColor = getColor();
         }
         x = x + dx;
         y = y + dy;
