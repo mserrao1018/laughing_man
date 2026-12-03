@@ -19,6 +19,10 @@ firstSquare.addEventListener("click", ()=>{
     alert("YOU CLICKED");
 });
 
+firstSquare.addEventListener("mouseover", ()=>{
+    firstSquare.style.backgroundColor = getColor();
+});
+
 //All other squares
 let box = document.querySelector("#box");
 for (let i = 0; i < SQUARE_COUNT; i++){
